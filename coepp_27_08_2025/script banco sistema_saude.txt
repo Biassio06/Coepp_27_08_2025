@@ -1,0 +1,46 @@
+create database sistema_saude;
+use sistema_saude;
+
+
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario VARCHAR(20) NOT NULL,
+    nome VARCHAR(255) NOT NULL,
+    senha VARCHAR(255) NOT NULL,
+    perfil CHAR(1) NOT NULL,
+    email VARCHAR(100),
+    dt_criacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE pacientes(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(255) NOT NULL,
+    data_nascimento date NOT NULL,
+    telefone VARCHAR(20),
+    email VARCHAR(100),
+    observacoes text,
+    dt_criacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE agendamentos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    aluno_id INT NOT NULL,
+    paciente_id INT NOT NULL,
+    data DATE NOT NULL,
+    hora TIME NOT NULL,
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+    FOREIGN KEY (aluno_id) REFERENCES usuarios(id)
+        ON DELETE CASCADE,
+        
+    FOREIGN KEY (paciente_id) REFERENCES pacientes(id)
+        ON DELETE CASCADE,
+    
+    UNIQUE KEY unico_agendamento (aluno_id, data, hora)
+);
+
+Tipo de Usuário	Valor no Banco
+administrador	1
+aluno	        2
+docente  	3
+
